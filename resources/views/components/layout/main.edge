@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ title || "MY CONTROL" }}</title>
+  @vite(['resources/css/header.css', 'resources/css/app.css' ])
+  @vite(['resources/js/app.js', 'resources/js/header.js' ])
+  @if ($slots.styles)
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    {{{ await $slots.styles() }}}
+  @endif
+</head>
+<body>
+  <div class="container">
+    <div class="main-content">
+      @include('partials/header')
+
+      @if ($slots.content)
+        {{{ await $slots.content() }}}
+      @endif
+    </div>
+  </div>
+  @if ($slots.scripts)
+    {{{ await $slots.scripts() }}}
+  @endif
+</body>
+</html>
